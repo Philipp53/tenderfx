@@ -1,0 +1,88 @@
+{
+  "source": "examples/messy_bid_history.xlsx",
+  "mapping": {
+    "company": "CROSS PLUS CONSTRUCTION, LLC",
+    "columns": {
+      "contract_id": "Ausschreibung Nr.",
+      "letting_date": "Datum Angebot",
+      "bid_amount": "Angebotssumme",
+      "currency": "W\u00e4hrung",
+      "outcome": "Ergebnis",
+      "award_date": "Entscheidungsdatum",
+      "n_bidders": "Anzahl Bieter",
+      "estimate": "Kostensch\u00e4tzung AG",
+      "project_name": "Projekt",
+      "project_type": "Kategorie",
+      "county": "Region"
+    },
+    "dayfirst": true,
+    "decimal_comma": true,
+    "default_currency": "USD",
+    "amount_unit": 1,
+    "outcome_map": {
+      "Zuschlag erhalten": "WON"
+    }
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "check": "required fields mapped to existing columns",
+      "status": "PASS",
+      "detail": "contract_id<-'Ausschreibung Nr.', letting_date<-'Datum Angebot', bid_amount<-'Angebotssumme', currency<-'W\u00e4hrung', outcome<-'Ergebnis', award_date<-'Entscheidungsdatum', n_bidders<-'Anzahl Bieter', estimate<-'Kostensch\u00e4tzung AG', project_name<-'Projekt', project_type<-'Kategorie', county<-'Region'"
+    },
+    {
+      "id": "V2",
+      "check": "rows converted",
+      "status": "WARN",
+      "detail": "216 of 220 data rows converted, 4 rejected (see rejects.csv), 1 blank rows skipped"
+    },
+    {
+      "id": "V3",
+      "check": "duplicate bids",
+      "status": "WARN",
+      "detail": "1 duplicate (contract, company, letting date) rows dropped, kept first"
+    },
+    {
+      "id": "V4",
+      "check": "award_date on/after letting_date",
+      "status": "PASS",
+      "detail": "82 award dates, all consistent"
+    },
+    {
+      "id": "V5",
+      "check": "currencies converted to USD with ECB fixing on letting date",
+      "status": "PASS",
+      "detail": "{'USD': 158, 'EUR': 57}; 0 rows without a rate"
+    },
+    {
+      "id": "V6",
+      "check": "outcome labels plausible",
+      "status": "PASS",
+      "detail": "{'LOST': 184, 'WON': 28, 'REJECTED': 2, 'CENSORED': 1}; win rate 13.2%"
+    },
+    {
+      "id": "V7",
+      "check": "amount scale (thousands/millions mix-up)",
+      "status": "PASS",
+      "detail": "median 504,768 USD; 0 rows >100x median, 0 rows <1/100 median"
+    },
+    {
+      "id": "V8",
+      "check": "number of bidders per tender",
+      "status": "PASS",
+      "detail": "present for 215/215 rows"
+    },
+    {
+      "id": "V9",
+      "check": "enough history for T1/T2/T3",
+      "status": "PASS",
+      "detail": "212 resolved bids, 28 wins, 87 letting days, 2024-11-07..2026-09-22"
+    },
+    {
+      "id": "V10",
+      "check": "letting dates covered by shipped market data",
+      "status": "PASS",
+      "detail": "ECB data ends 2026-11-09; 0 lettings after that"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+contract_id,letting_date,bid_amount,currency,outcome,award_date,n_bidders,estimate,project_name,project_type,county,source_text
+TX-2026-0141,03.03.2026,4.2m,USD,won,21.04.2026,6,,I-35 bridge deck repair,,,"we submitted on 3 March 2026 at USD 4.2m. Six bidders. Client told us on 21 April that we got it!"
+TX-2026-0177,17.03.2026,"1,180,500.00",USD,lost,30.04.2026,4,,Ramp lighting package,,,"bid 17.03.2026, 1,180,500.00 USD, 4 bidders. Lost (letter 30 April)."
+TX-2026-0203,02.04.2026,"2.350.000,00",EUR,pending,,8,,Culvert replacement,,,"offer of EUR 2.350.000,00 sent 2 April 2026, 8 competitors incl. us. No decision yet."
+TX-2026-0219,14.04.2026,760k,USD,cancelled,02.06.2026,3,,Sign structures,,,"bid 14/04/2026, $760k, three bidders. The client cancelled the tender on 2 June."
+TX-2026-0230,28.04.2026,"395,000",USD,not awarded,12.06.2026,5,,Pavement markings,,,"28.04.2026, USD 395,000, 5 bidders - unfortunately not awarded to us (12 June)."

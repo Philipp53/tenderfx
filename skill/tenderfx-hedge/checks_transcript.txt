@@ -1,0 +1,71 @@
+run_checks.py - tenderfx-hedge acceptance checks (skill root: C:\Users\philn\Documents\Uni\4000H\Final_Project\skill\tenderfx-hedge)
+
+--- (a) reference_kernels known-answer tests T1-T6 ---
+PASS  T1 unhedged CVaR (six-state, no hedge)
+      expected: -0.2
+      actual:   -0.2   (tol 1e-09)
+PASS  T1 min_cvar_lp: forward, put, CVaR
+      expected: [ 0.       3.33333 -0.055  ]
+      actual:   [-0.        3.333333 -0.055   ]   (tol 0.0001)
+PASS  T1 min_cvar_cuts: forward, put, CVaR
+      expected: [ 0.       3.33333 -0.055  ]
+      actual:   [ 0.        3.333333 -0.055   ]   (tol 0.0001)
+PASS  T1b min_cvar_lp premium<=0.03: forward, put, CVaR
+      expected: [ 0.75758  1.81818 -0.07545]
+      actual:   [ 0.757576  1.818182 -0.075455]   (tol 0.0001)
+PASS  T1b min_cvar_cuts premium<=0.03: forward, put, CVaR
+      expected: [ 0.75758  1.81818 -0.07545]
+      actual:   [ 0.757576  1.818182 -0.075455]   (tol 0.0001)
+PASS  T2 CVaR with atom (win p=0.15)
+      expected: -0.15
+      actual:   -0.15   (tol 1e-09)
+PASS  T3 ATM-forward put, zero rates (Black-76)
+      expected: 0.015957
+      actual:   0.015957   (tol 1e-06)
+PASS  T5 grid premium (MC premium of the put)
+      expected: 0.015937
+      actual:   0.015937   (tol 1e-06)
+PASS  T4 min-variance forward = p*A (single bid)
+      expected: 4.0
+      actual:   4.0   (tol 1e-06)
+PASS  T5 unhedged CVaR (single-bid grid)
+      expected: -0.24222
+      actual:   -0.242217   (tol 1e-05)
+PASS  T5 min_cvar_lp: forward, put, CVaR
+      expected: [ 0.       4.8579  -0.09694]
+      actual:   [-0.        4.857873 -0.096942]   (tol 0.0002)
+PASS  T5b min_cvar_lp premium<=0.03: forward, put, CVaR
+      expected: [ 0.6621   1.7113  -0.14964]
+      actual:   [ 0.662146  1.71132  -0.14964 ]   (tol 0.0002)
+PASS  T5 min_cvar_cuts: forward, put, CVaR
+      expected: [ 0.       4.8579  -0.09694]
+      actual:   [ 0.        4.857873 -0.096942]   (tol 0.0002)
+PASS  T5b min_cvar_cuts premium<=0.03: forward, put, CVaR
+      expected: [ 0.6621   1.7113  -0.14964]
+      actual:   [ 0.662146  1.71132  -0.14964 ]   (tol 0.0002)
+PASS  T6 shift +5.0 leaves trades unchanged
+      expected: [0.       4.857873]
+      actual:   [0.       4.857873]   (tol 1e-06)
+PASS  T6 CVaR shifts by the constant
+      expected: 5.0
+      actual:   5.0   (tol 1e-07)
+
+--- (b) six-state hand case (repo spec section 16) ---
+PASS  hand case unhedged CVaR
+      expected: -0.2
+      actual:   -0.2   (tol 1e-09)
+PASS  hand case min_cvar_lp: forward, put, CVaR
+      expected: [ 0.      3.3333 -0.055 ]
+      actual:   [-0.        3.333333 -0.055   ]   (tol 0.0001)
+PASS  hand case min_cvar_cuts: forward, put, CVaR
+      expected: [ 0.      3.3333 -0.055 ]
+      actual:   [ 0.        3.333333 -0.055   ]   (tol 0.0001)
+
+--- (c) Garman-Kohlhagen / Black-76 vs Monte Carlo ---
+      F=1.1 K=1.1 T=0.25 r=0.03 sigma=0.1 n_paths=20000
+      tolerance: 3 x MC standard error = 0.000657
+PASS  GK/Black-76 put vs Monte Carlo (|diff| < 0.000657)
+      expected: 0.021776
+      actual:   0.021812   (tol 0.000656527)
+
+SUMMARY: 20 passed, 0 failed

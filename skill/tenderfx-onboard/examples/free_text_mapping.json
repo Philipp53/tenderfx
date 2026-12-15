@@ -1,0 +1,8 @@
+{
+  "company": "EXAMPLE BAU GMBH",
+  "columns": {"contract_id": "contract_id", "letting_date": "letting_date", "bid_amount": "bid_amount",
+              "currency": "currency", "outcome": "outcome", "award_date": "award_date",
+              "n_bidders": "n_bidders", "project_name": "project_name"},
+  "dayfirst": true, "decimal_comma": null, "default_currency": "USD", "amount_unit": 1,
+  "outcome_map": {}
+}

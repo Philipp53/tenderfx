@@ -1,0 +1,5 @@
+source_row,reason,Projekt,Datum Angebot,Ausschreibung Nr.,Währung,Angebotssumme,Kostenschätzung AG,Ergebnis,Entscheidungsdatum,Anzahl Bieter,Region,Kategorie,Bearbeiter,Bemerkung
+222,summary/total row,,,Summe,,see sheet,,,,,,,,
+219,letting_date unparseable: '31.02.2025',FY25 Tree & Brush Removal Palo Pinto,31.02.2025,BAD-DATE,USD,"USD 766,749.20","993,590.00",LOST,,7 Bieter,Palo Pinto,Maintenance,JS,
+220,"bid amount not a positive number: '-12.500,00'",FY 25 Beaumont Tree and Brush Removal,45609,BAD-AMT,EUR,"-12.500,00","475.331,64",Zuschlag,,3 Bieter,Jefferson,Maintenance,MK,
+221,outcome not recognised: 'vielleicht' (add to outcome_map),FY25 Liberty Tree and Brush Removal,13.11.2024,BAD-OUTCOME,EUR,"223.915,70","257.456,02",vielleicht,,5 Bieter,Liberty,Maintenance,PR,

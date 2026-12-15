@@ -1,0 +1,6 @@
+ccsj,vendor,letting_date,bid_rank,low_bidder_flag,bid_total,engineer_estimate,n_variants,county,district,project_name,project_type,project_classification,award_date,award_source,award_status,contract_status,contractor,contract_number,original_contract_bid_price,status_hint,winner_hint,n_bidders,bid_currency,bid_amount_original,source_row
+TX-2026-0141,EXAMPLE BAU GMBH,2026-03-03,,,4200000.0,,,,,I-35 bridge deck repair,,,2026-04-21,company-history,WON,,EXAMPLE BAU GMBH,,,AWARDED,,6,USD,4200000.0,2
+TX-2026-0177,EXAMPLE BAU GMBH,2026-03-17,,,1180500.0,,,,,Ramp lighting package,,,2026-04-30,company-history,LOST,,,,,AWARDED,,4,USD,1180500.0,3
+TX-2026-0203,EXAMPLE BAU GMBH,2026-04-02,,,2708375.0,,,,,Culvert replacement,,,,company-history,CENSORED,,,,,,,8,EUR,2350000.0,4
+TX-2026-0219,EXAMPLE BAU GMBH,2026-04-14,,,760000.0,,,,,Sign structures,,,2026-06-02,company-history,REJECTED,,,,,REJECTED,,3,USD,760000.0,5
+TX-2026-0230,EXAMPLE BAU GMBH,2026-04-28,,,395000.0,,,,,Pavement markings,,,2026-06-12,company-history,LOST,,,,,AWARDED,,5,USD,395000.0,6

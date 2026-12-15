@@ -1,0 +1,23 @@
+{
+  "company": "CROSS PLUS CONSTRUCTION, LLC",
+  "columns": {
+    "contract_id": "Ausschreibung Nr.",
+    "letting_date": "Datum Angebot",
+    "bid_amount": "Angebotssumme",
+    "currency": "Währung",
+    "outcome": "Ergebnis",
+    "award_date": "Entscheidungsdatum",
+    "n_bidders": "Anzahl Bieter",
+    "estimate": "Kostenschätzung AG",
+    "project_name": "Projekt",
+    "project_type": "Kategorie",
+    "county": "Region"
+  },
+  "dayfirst": true,
+  "decimal_comma": true,
+  "default_currency": "USD",
+  "amount_unit": 1,
+  "outcome_map": {
+    "Zuschlag erhalten": "WON"
+  }
+}

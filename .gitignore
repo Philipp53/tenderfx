@@ -1,0 +1,55 @@
+# --- Large / licensed / paid data (keep out of the public repo) ---
+data/raw/databento_6e/
+data/raw/
+data/vault/
+data/Bid_Tabulations*.csv
+data/_tmp/
+
+# --- Outputs and caches ---
+output/
+outputextractor_cache/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+tmp_check/
+
+# --- Environments and secrets ---
+.venv/
+env/
+.env
+
+# --- IDE and editor dirs ---
+.idea/
+.vscode/
+*.swp
+
+# --- Private journals and drafts (do not publish) ---
+PROJECT_JOURNAL.md
+PROJECT_JOURNAL.md.bak-*
+tender_hedge_optimizer_spec.md.bak-*
+
+# added 2026-12-15 before first push
+scripts/_*.py
+scripts/_*.ps1
+*.bak-*
+final project_instructions*.pdf
+skill/tenderfx-hedge.zip
+
+# added 2026-12-15 (publish thread): secrets and excluded example
+.env.*
+*.key
+*.pem
+*.dbn
+*.dbn.zst
+skill/tenderfx-onboard/examples/demo_run/thirds_pooled/
+
+# held back on Philipp's request 2026-12-15 (A: report drafts; C: internal notes, pending his per-file decision)
+report/outline.md
+report/limitations_and_decisions.md
+report/workswarm_reflection.md
+report/onboard_skill_report_text.md
+report/math_appendix.md
+docs/STATUS_2026-12-14_consolidated.md
+docs/PUSH_READY.md
+docs/verified_facts_draft.md

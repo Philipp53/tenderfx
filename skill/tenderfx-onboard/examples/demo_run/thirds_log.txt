@@ -1,0 +1,50 @@
+window 2024-11-07..2026-09-22, pool_public=False, out=examples/demo_run/thirds
+                     model period    brier  logloss  pred_win_rate  act_win_rate  pred_won_volume_share  act_won_volume_share
+                    M0 1/n     T2 0.094778 0.329238       0.174302      0.118644               0.173025              0.121648
+             M1 shrink k=1     T2 0.106240 0.370758       0.156192      0.118644               0.158142              0.121648
+             M1 shrink k=2     T2 0.105849 0.369269       0.156537      0.118644               0.158358              0.121648
+             M1 shrink k=5     T2 0.104815 0.365378       0.157497      0.118644               0.158982              0.121648
+            M1 shrink k=10     T2 0.103443 0.360324       0.158887      0.118644               0.159938              0.121648
+            M1 shrink k=20     T2 0.101543 0.353489       0.161077      0.118644               0.161549              0.121648
+            M1 shrink k=50     T2 0.098768 0.343745       0.165028      0.118644               0.164718              0.121648
+          M2 logit lam=0.1     T2 0.120734 0.389813       0.185010      0.118644               0.241865              0.121648
+          M2 logit lam=1.0     T2 0.088282 0.274960       0.149308      0.118644               0.181565              0.121648
+         M2 logit lam=10.0     T2 0.080161 0.269398       0.125740      0.118644               0.128582              0.121648
+        M2 logit lam=100.0     T2 0.098618 0.341853       0.149278      0.118644               0.145338              0.121648
+                    M0 1/n     T3 0.107984 0.366186       0.151238      0.126761               0.140156              0.039079
+   M1 shrink k=5 (current)     T3 0.110937 0.381312       0.160035      0.126761               0.158544              0.039079
+    M1 shrink k=50 (tuned)     T3 0.109011 0.373544       0.156476      0.126761               0.151902              0.039079
+M2 logit lam=10.0 (frozen)     T3 0.086656 0.260211       0.068330      0.126761               0.045650              0.039079
+
+split {
+ "T1": [
+  "2024-11-07",
+  "2025-05-19"
+ ],
+ "T2": [
+  "2025-05-20",
+  "2025-11-18"
+ ],
+ "T3": [
+  "2025-11-19",
+  "2026-09-22"
+ ],
+ "embargo": "fit for period k uses outcomes with eff_award < start(k)",
+ "base_rate_T1": 0.15942028985507245
+}
+chosen on T2: lam 10.0 k 50
+
+per-company T3 volume calibration (>=20 bids): median abs err current 0.119  new 0.006
+coef {'const': np.float64(-2.331), 'log_nb': np.float64(-0.748), 'log_ratio': np.float64(-0.634), 'maint': np.float64(0.22), 'log_amt': np.float64(0.037), 'hist_logit': np.float64(-0.038), 'log_hist_n': np.float64(-0.129)}
+# Company T3 test (frozen model, scored once)
+
+Split: T1 2024-11-07..2025-05-19, T2 2025-05-20..2025-11-18, T3 2025-11-19..2026-09-22
+
+Resolved company bids in T3: 71, wins: 9
+
+| model | Brier | log-loss | predicted win rate | actual win rate | predicted won volume share | actual won volume share |
+|---|---|---|---|---|---|---|
+| M0 1/n_bidders | 0.1080 | 0.3662 | 0.151 | 0.127 | 0.140 | 0.039 |
+| M2 frozen logistic | 0.0867 | 0.2602 | 0.068 | 0.127 | 0.046 | 0.039 |
+
+Lower Brier / log-loss is better. If the logistic model does not beat 1/n_bidders here, do not use it for hedging this company (see SKILL.md).
